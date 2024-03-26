@@ -20,13 +20,18 @@ object TikaExtractor {
   def extract(stream: TikaInputStream, filename: String, writeLimit: Int = -1, timeout: Int = 120): TikaContent = {
 
     // Configure each parser if required
+    // TODO: read on cnfiguration options (https://cwiki.apache.org/confluence/display/tika/CompositeParserDiscussion)
     val pdfConfig = new PDFParserConfig
     val officeConfig = new OfficeParserConfig
     val tesseractConfig = new TesseractOCRConfig
     tesseractConfig.setTimeoutSeconds(timeout) // Set the Tesseract OCR
     val parseContext = new ParseContext
 
-    val handler = new BodyContentHandler(writeLimit)
+    val handler = new BodyContentHandler(writeLimit) // TODO: Replace this with ToXMLContentHandler (https://tika.apache.org/1.21/examples.html)
+    // Should be an easy change:
+//    import org.apache.tika.sax.ToXMLContentHandler
+//    val handler = new ToXMLContentHandler()
+
     val parser = new AutoDetectParser()
     val metadata = new Metadata()
 
